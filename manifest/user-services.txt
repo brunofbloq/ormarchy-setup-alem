@@ -1,0 +1,3 @@
+# systemd user services to enable (installed by packages, not configs)
+owed.service
+superwhisper.service

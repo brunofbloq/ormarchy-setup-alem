@@ -1,0 +1,3 @@
+# AUR-only packages
+browseros-bin
+browseros-neo-bin

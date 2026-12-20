@@ -1,0 +1,8 @@
+# pacman/omarchy repo packages installed beyond a bare Omarchy setup
+# (steam + game deps, microcode and omarchy core excluded)
+browseros-bin
+browseros-neo-bin
+claude-desktop
+neovim
+spotify
+warp-terminal-dev
