@@ -16,7 +16,7 @@
 -- o.bind("SUPER + SHIFT + R", "SSH", "alacritty -e ssh your-server")
 
 -- Toggle the top bar on/off (hides fully, windows reclaim its space).
-o.bind("SUPER + B", "Toggle bar", "bash -c 'f=$HOME/.local/state/omarchy/toggles/bar-off; mkdir -p $(dirname $f); [[ -f $f ]] && rm $f || touch $f'")
+o.bind("SUPER + B", "Toggle bar", "sh -c 'f=$HOME/.local/state/omarchy/toggles/bar-off; test -f $f && rm -f $f || touch $f'")
 
 -- Change an existing binding. o.rebind takes the same arguments as o.bind.
 -- This example replaces the default file manager with Flea.
