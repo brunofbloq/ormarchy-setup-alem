@@ -28,6 +28,8 @@ for d in alacritty foot kitty ghostty git btop nvim tmux; do
   [ -d ~/.config/$d ] && { mkdir -p "$KIT/config/$d"; cp -r ~/.config/$d/. "$KIT/config/$d/"; }
 done
 [ -f ~/.config/starship.toml ] && cp ~/.config/starship.toml "$KIT/config/"
+# Strip machine-specific gh credential helpers from the git config copy
+[ -f "$KIT/config/git/config" ] && sed -i '/^\[credential /{N;N;d}' "$KIT/config/git/config"
 
 log "Refreshing package manifests"
 {
@@ -43,5 +45,14 @@ log "Refreshing package manifests"
   echo "# AUR-only packages"
   pacman -Qmq
 } > "$KIT/manifest/aur-packages.txt"
+
+if command -v npm >/dev/null 2>&1; then
+  {
+    echo "# Global npm packages (installed with \`npm install -g\`)"
+    echo "# Node itself comes via mise (omarchy install dbs)"
+    npm ls -g --depth=0 --json 2>/dev/null \
+      | python3 -c "import json,sys; [print(p) for p in json.load(sys.stdin).get('dependencies',{}) if p not in ('npm','corepack')]"
+  } > "$KIT/manifest/npm-packages.txt"
+fi
 
 log "Done. Review and commit:  git -C $KIT add -A && git -C $KIT commit -m 'update kit'"

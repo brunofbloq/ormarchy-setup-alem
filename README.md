@@ -34,6 +34,9 @@ install can be brought to the same state with one command.
 <td align="center"><img src="assets/apps/starship.svg" width="48"/><br/><b>Starship</b></td>
 <td align="center"><img src="assets/apps/tmux.svg" width="48"/><br/><b>tmux</b></td>
 </tr>
+<tr>
+<td align="center"><img src="assets/apps/omniroute.svg" width="48"/><br/><b>OmniRoute</b><br/><sub>inference router (npm)</sub></td>
+</tr>
 </table>
 
 ## OS settings changed
@@ -41,10 +44,14 @@ install can be brought to the same state with one command.
 Everything below is what this kit applies on top of a bare Omarchy install:
 
 ### Bar & dock (`omarchy/shell.json`)
-- Bar **position: right**, background **glassy** (blur)
+- Bar **position: top**, background **none** (transparent, floating over the wallpaper)
 - Bottom **dock with autohide** — tucks away until you touch the screen edge
 - Dock pinned apps: Files (Nautilus), BrowserOS, Warp Dev, foot, OmaWrite
 - Idle: **screensaver after 150s**, **lock after 300s**
+
+### Terminals (`alacritty/ foot/ kitty/ ghostty/`)
+- JetBrainsMono Nerd Font at **size 8** across all four terminals
+- OSC52 copy/paste enabled (remote clipboard through SSH)
 
 ### Defaults (`omarchy/defaults/`)
 - Default **agent: `opencode`**
@@ -64,12 +71,18 @@ Everything below is what this kit applies on top of a bare Omarchy install:
 - `owed.service` — owe wallpaper engine daemon
 - `superwhisper.service` — dictation at login
 
+### Needs manual setup after restore
+- **OmniRoute** — installs via npm, but its config/routing DB (`~/.config/omniroute/`)
+  holds API keys and is intentionally **not** in this kit; reconfigure after install
+- App logins (BrowserOS sync, Spotify, Claude, Superwhisper) and GitHub auth
+
 ## What's in here
 
 | Path | Purpose |
 |------|---------|
 | `manifest/repo-packages.txt` | Packages installed beyond the bare Omarchy base (normal repos) |
 | `manifest/aur-packages.txt` | AUR-only packages (BrowserOS + neo) |
+| `manifest/npm-packages.txt` | Global npm packages (omniroute inference router) |
 | `manifest/user-services.txt` | Systemd user services to enable |
 | `config/` | Customized dotfiles, mirroring `~/.config` |
 | `restore.sh` | Apply everything on a new machine |

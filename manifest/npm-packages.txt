@@ -1,0 +1,3 @@
+# Global npm packages (installed with `npm install -g`)
+# Node itself comes via mise (omarchy install dbs)
+omniroute

@@ -40,6 +40,21 @@ for pkg in "${aur_pkgs[@]}"; do
   fi
 done
 
+log "Installing global npm packages"
+if command -v npm >/dev/null 2>&1; then
+  while IFS= read -r pkg; do
+    [ -z "$pkg" ] && continue
+    if npm ls -g --depth=0 "$pkg" >/dev/null 2>&1; then
+      log "  $pkg (already installed)"
+    elif ! npm install -g "$pkg"; then
+      warn "  failed: $pkg"
+      FAILED=1
+    fi
+  done < <(grep -vE '^\s*(#|$)' "$KIT/manifest/npm-packages.txt")
+else
+  warn "npm not found — skipping npm packages (install Node/mise first, then rerun)"
+fi
+
 # -------------------------------------------------------------- dotfiles -----
 # Copy everything under config/ into ~/.config, backing up any existing file.
 log "Applying configuration files"
