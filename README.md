@@ -20,26 +20,49 @@ install can be brought to the same state with one command.
 
 <table>
 <tr>
-<td align="center"><img src="assets/apps/browseros.png" width="48"/><br/><b>BrowserOS</b></td>
-<td align="center"><img src="assets/apps/claude.png" width="48"/><br/><b>Claude</b></td>
-<td align="center"><img src="assets/apps/spotify.png" width="48"/><br/><b>Spotify</b></td>
-<td align="center"><img src="assets/apps/warp.png" width="48"/><br/><b>Warp</b></td>
-<td align="center"><img src="assets/apps/neovim.png" width="48"/><br/><b>Neovim</b></td>
-<td align="center"><img src="assets/apps/superwhisper.png" width="48"/><br/><b>Superwhisper</b></td>
+<td align="center"><img src="assets/apps/opencode.svg" width="48"/><br/><b>OpenCode</b><br/><sub>default agent</sub></td>
+<td align="center"><img src="assets/apps/agent-orchestrator.png" width="48"/><br/><b>Agent Orchestrator</b><br/><sub>Inc</sub></td>
+<td align="center"><img src="assets/apps/hermes.svg" width="48"/><br/><b>Hermes Agent</b><br/><sub>Nous Research</sub></td>
+<td align="center"><img src="assets/apps/browseros.png" width="48"/><br/><b>BrowserOS</b><br/><sub>browser + Neo</sub></td>
+<td align="center"><img src="assets/apps/superwhisper.png" width="48"/><br/><b>Superwhisper</b><br/><sub>dictation</sub></td>
 </tr>
 <tr>
-<td align="center"><img src="assets/apps/foot.svg" width="48"/><br/><b>foot</b></td>
-<td align="center"><img src="assets/apps/alacritty.svg" width="48"/><br/><b>Alacritty</b></td>
-<td align="center"><img src="assets/apps/kitty.svg" width="48"/><br/><b>Kitty</b></td>
-<td align="center"><img src="assets/apps/ghostty.svg" width="48"/><br/><b>Ghostty</b></td>
+<td align="center"><img src="assets/apps/claude.png" width="48"/><br/><b>Claude Desktop</b></td>
+<td align="center"><img src="assets/apps/spotify.png" width="48"/><br/><b>Spotify</b></td>
+<td align="center"><img src="assets/apps/warp.png" width="48"/><br/><b>Warp Dev</b></td>
+<td align="center"><img src="assets/apps/neovim.png" width="48"/><br/><b>Neovim</b><br/><sub>LazyVim</sub></td>
 <td align="center"><img src="assets/apps/starship.svg" width="48"/><br/><b>Starship</b></td>
 <td align="center"><img src="assets/apps/tmux.svg" width="48"/><br/><b>tmux</b></td>
 </tr>
 </table>
 
-Plus: `owe` wallpaper engine (with the `owed` daemon + theme-set hook), bottom
-auto-hiding dock, custom bar layout, branded about/screensaver text, and
-`opencode` as the default agent.
+## OS settings changed
+
+Everything below is what this kit applies on top of a bare Omarchy install:
+
+### Bar & dock (`omarchy/shell.json`)
+- Bar **position: right**, background **glassy** (blur)
+- Bottom **dock with autohide** — tucks away until you touch the screen edge
+- Dock pinned apps: Files (Nautilus), BrowserOS, Warp Dev, foot, OmaWrite
+- Idle: **screensaver after 150s**, **lock after 300s**
+
+### Defaults (`omarchy/defaults/`)
+- Default **agent: `opencode`**
+- Default **dictation: `superwhisper`**
+
+### Hyprland (`hypr/`)
+- `input.lua` — **inverted mouse wheel scrolling** (`natural_scroll`)
+- `bindings.lua` — personal keybinding overrides
+- `looknfeel.lua` — animation curves, gaps, rounding tweaks
+- (Monitor layout intentionally excluded — hardware specific)
+
+### Branding & hooks (`omarchy/`)
+- Custom **about + screensaver text** (bloq.it branding)
+- `theme-set` hook syncing **owe** (wallpaper engine) on every theme change
+
+### Services enabled
+- `owed.service` — owe wallpaper engine daemon
+- `superwhisper.service` — dictation at login
 
 ## What's in here
 
