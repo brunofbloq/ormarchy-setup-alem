@@ -51,7 +51,7 @@ Everything below is what this kit applies on top of a bare Omarchy install:
 - Default **dictation: `superwhisper`**
 
 ### Hyprland (`hypr/`)
-- `input.lua` — **inverted mouse wheel scrolling** (`natural_scroll`)
+- `input.lua` — **inverted scrolling** on both mouse wheel and touchpad (`natural_scroll`)
 - `bindings.lua` — personal keybinding overrides
 - `looknfeel.lua` — animation curves, gaps, rounding tweaks
 - (Monitor layout intentionally excluded — hardware specific)

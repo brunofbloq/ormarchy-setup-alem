@@ -1,11 +1,13 @@
 -- Keep only your personal input overrides here. Uncommented settings below
 -- replace Omarchy's defaults.
 
--- Invert mouse wheel scrolling (natural scrolling).
--- Note: applies to the mouse; the touchpad has its own input:touchpad:natural_scroll.
+-- Invert scrolling on both mouse wheel and touchpad (natural scrolling).
 hl.config({
   input = {
     natural_scroll = true,
+    touchpad = {
+      natural_scroll = true,
+    },
   },
 })
 
