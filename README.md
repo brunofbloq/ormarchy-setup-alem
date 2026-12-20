@@ -45,6 +45,8 @@ Everything below is what this kit applies on top of a bare Omarchy install:
 
 ### Bar & dock (`omarchy/shell.json`)
 - Bar **position: top**, background **none** (transparent, floating over the wallpaper)
+- **Super + B** → hide/show the bar completely (windows reclaim its space when hidden;
+  backed by the `~/.local/state/omarchy/toggles/bar-off` flag file)
 - Bottom **dock with autohide** — tucks away until you touch the screen edge
 - Dock pinned apps: Files (Nautilus), BrowserOS, Warp Dev, foot, OmaWrite
 - Idle: **screensaver after 150s**, **lock after 300s**
