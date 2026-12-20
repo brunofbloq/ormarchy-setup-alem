@@ -30,6 +30,8 @@ done
 [ -f ~/.config/starship.toml ] && cp ~/.config/starship.toml "$KIT/config/"
 # Strip machine-specific gh credential helpers from the git config copy
 [ -f "$KIT/config/git/config" ] && sed -i '/^\[credential /{N;N;d}' "$KIT/config/git/config"
+# Don't carry restore-script backups into the kit
+find "$KIT/config" -name '*.bak.*' -delete
 
 log "Refreshing package manifests"
 {
